@@ -1,0 +1,70 @@
+{
+  "name": "tautkit",
+  "version": "0.1.0",
+  "description": "Portable AI coding agent skills and deterministic local context utilities with zero runtime dependencies",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "ai",
+    "coding-agent",
+    "agent-skills",
+    "agents-md",
+    "claude-code",
+    "codex",
+    "cursor",
+    "gemini-cli",
+    "copilot",
+    "windsurf",
+    "antigravity",
+    "context-optimization",
+    "cli"
+  ],
+  "bin": {
+    "tautkit": "./bin/tautkit.js"
+  },
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    },
+    "./utils": {
+      "types": "./dist/src/utils/index.d.ts",
+      "import": "./dist/src/utils/index.js"
+    },
+    "./adapters": {
+      "types": "./dist/src/adapters/index.d.ts",
+      "import": "./dist/src/adapters/index.js"
+    },
+    "./installer": {
+      "types": "./dist/src/installer/index.d.ts",
+      "import": "./dist/src/installer/index.js"
+    }
+  },
+  "files": [
+    "bin/",
+    "dist/src/",
+    "dist/benchmarks/",
+    "skills/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\"",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "npm run build && node -e \"import('node:fs').then(async fs => { const cp = await import('node:child_process'); const path = await import('node:path'); const dir = path.resolve('dist/tests'); const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.test.js')).sort().map(f => path.join(dir, f)) : []; if (files.length === 0) { console.error('No compiled test files found in dist/tests'); process.exit(1); } const res = cp.spawnSync(process.execPath, ['--test', ...files], { stdio: 'inherit' }); process.exit(res.status ?? 1); })\"",
+    "benchmark": "npm run build && node ./bin/tautkit.js benchmark"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "js-tiktoken": "^1.0.19",
+    "typescript": "^5.7.3"
+  }
+}
