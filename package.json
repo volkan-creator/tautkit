@@ -3,6 +3,12 @@
   "version": "0.1.0",
   "description": "Portable AI coding agent skills and deterministic local context utilities with zero runtime dependencies",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/volkan-creator/tautkit.git"
+  },
+  "homepage": "https://github.com/volkan-creator/tautkit#readme",
+  "bugs": "https://github.com/volkan-creator/tautkit/issues",
   "type": "module",
   "keywords": [
     "ai",

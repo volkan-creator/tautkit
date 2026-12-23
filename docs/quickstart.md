@@ -9,22 +9,43 @@ Get started with TautKit in under two minutes—locally, offline, and reversibly
 
 ## 1. Running TautKit
 
-### From a Local Clone (Current Pre-Publish Workflow)
+### Run the GitHub release
 
-Until `tautkit` is published to the npm registry, clone the repository and build locally (do **not** install globally):
+From your project directory, preview the changes first. Node.js 18+ and npm
+are required. The first download needs a network connection. The tools run
+locally once installed.
 
 ```bash
+npx --yes --package=https://github.com/volkan-creator/tautkit/releases/download/v0.1.0/tautkit-0.1.0.tgz tautkit init --dry-run
+```
+
+To install the CLI in an npm project, run the following from its root.
+This adds a development dependency and may update your lockfile.
+
+```bash
+npm install --save-dev https://github.com/volkan-creator/tautkit/releases/download/v0.1.0/tautkit-0.1.0.tgz
+npx --no-install tautkit init --dry-run
+npx --no-install tautkit init
+npx --no-install tautkit doctor
+```
+
+To remove installed instructions and keep project memory, run
+`npx --no-install tautkit uninstall --keep-memory` before
+`npm uninstall --save-dev tautkit`. Without `--keep-memory`, uninstall
+also removes TautKit's project memory. Use the release URL above until
+there is an official npm registry release.
+
+### Build from source
+
+```bash
+git clone https://github.com/volkan-creator/tautkit.git
+cd tautkit
 npm ci
 npm run build
 ```
 
-Then run the CLI from your target project directory:
-
-```bash
-node /path/to/tautkit/bin/tautkit.js --help
-```
-
-> **Note on `npx tautkit`:** Once `tautkit@0.1.0` is published to npm, you will be able to run `npx tautkit init` directly in any repository. Until publication, replace `tautkit` in commands below with `node /path/to/tautkit/bin/tautkit.js`.
+In the examples below, replace `tautkit` with `npx --no-install tautkit` for
+an installed dependency or `node /path/to/tautkit/bin/tautkit.js` for a local build.
 
 ## 2. Preview Before Writing (`--dry-run`)
 

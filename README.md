@@ -1,13 +1,12 @@
 # TautKit
 
-**Portable AI coding agent skills and deterministic local context utilities — zero runtime dependencies, 100% offline, and cleanly reversible.**
+Install focused skills for AI coding agents and reduce the context you send with a task.
+Use `map` to find the relevant files, `failures` to extract failing tests from CI logs,
+and `diff` to summarize large patches. Each tool runs locally with no runtime dependencies.
 
-TautKit solves two everyday bottlenecks in AI-assisted software engineering without adding bloat, cloud lock-in, or destructive config overwrites:
-
-1. **Lean, Progressive-Disclosure Agent Skills (`skills/`)**: 8 focused, non-overlapping skills (5 `core` default + 3 `extended` opt-in) conforming to the open [Agent Skills](https://agentskills.io/specification) standard and [`AGENTS.md`](https://agents.md/) convention. Each `SKILL.md` stays at **45–52 lines (<500 words)**, moving deeper checklists into `references/` so startup overhead stays tiny.
-2. **Deterministic Offline Context Utilities (`src/utils/`)**: 9 pure Node.js standard-library CLI utilities (`map`, `select`, `diff`, `trim`, `failures`, `dedup`, `budget`, `handoff`, `memory`) that shrink noisy logs, lockfile diffs, and large repos *before* they enter your agent's context window—while preserving 100% of critical errors, stack traces, assertions, and `file:line` pointers.
-
----
+The default install includes five skills. Three more are optional. Review the
+[compatibility matrix](./docs/compatibility.md) for the difference between tested
+file layouts and verified behavior inside an agent.
 
 ## Why TautKit?
 
@@ -20,33 +19,31 @@ TautKit solves two everyday bottlenecks in AI-assisted software engineering with
 
 ## Quick Start
 
-> **Pre-publish local usage note:** `tautkit` is currently at `v0.1.0` (pre-npm publication). Once published to npm, you will be able to run `npx tautkit init` directly. Until then, clone the repository, build locally (no global install needed), and run `node /path/to/tautkit/bin/tautkit.js`:
+### Run the GitHub release
+
+From your project directory, preview the changes first. Node.js 18+ and npm
+are required. The first download needs a network connection. The tools run
+locally once installed.
 
 ```bash
-# Build locally from a clone (Node.js >= 18)
-npm ci
-npm run build
-
-# Preview what will be installed in your target project without writing to disk
-node /path/to/tautkit/bin/tautkit.js init --dry-run
-
-# Install default core skills locally (safe backups + marker-scoped merges)
-node /path/to/tautkit/bin/tautkit.js init
-
-# Inspect installation status and verify SHA-256 checksums
-node /path/to/tautkit/bin/tautkit.js status
-node /path/to/tautkit/bin/tautkit.js doctor
-
-# Revert cleanly (restores backed-up pre-install files byte-for-byte)
-node /path/to/tautkit/bin/tautkit.js uninstall
+npx --yes --package=https://github.com/volkan-creator/tautkit/releases/download/v0.1.0/tautkit-0.1.0.tgz tautkit init --dry-run
 ```
 
-Planned post-publish usage:
+To install the CLI in an npm project, run the following from its root.
+This adds a development dependency and may update your lockfile.
 
 ```bash
-npx tautkit init --dry-run
-npx tautkit init
+npm install --save-dev https://github.com/volkan-creator/tautkit/releases/download/v0.1.0/tautkit-0.1.0.tgz
+npx --no-install tautkit init --dry-run
+npx --no-install tautkit init
+npx --no-install tautkit doctor
 ```
+
+To remove installed instructions and keep project memory, run
+`npx --no-install tautkit uninstall --keep-memory` before
+`npm uninstall --save-dev tautkit`. Without `--keep-memory`, uninstall
+also removes TautKit's project memory. Use the release URL above until
+there is an official npm registry release.
 
 See [`docs/quickstart.md`](./docs/quickstart.md) for the full walkthrough.
 
@@ -136,7 +133,7 @@ Every number below was measured directly by running `node ./bin/tautkit.js bench
 | Sandboxed Local Install Footprint (`--skills all` vs default `core`) | 43,774 | 28,522 | 34.8% | 10,937 -> 7,128 | 10,423 -> 6,871 | 100% | PASS | 87.2 |
 
 - **Average utility input reduction (6 context utilities):** `86.1%`
-- **Critical-signal retention checks:** `ALL 100%` (all TS/Node/Python errors, failing tests, assertions, `file:line` refs, and key symbols preserved)
+- **Critical-signal retention checks:** `ALL 100%` on the selected test markers. Actual logs may contain other details that the summary drops.
 - **Security checks:** `ALL PASS` (`.env`, `.env.production`, and `keys/prod-signing.pem` traps never leaked; `uninstall` restored pre-install `AGENTS.md` byte-for-byte)
 - **Total execution time:** `203.6 ms`
 

@@ -5,7 +5,7 @@ All notable changes to TautKit will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-23
 
 ### Added
 - **Portable Agent Skills (`skills/`)**: Concise, progressive-disclosure skills following the Agent Skills standard (`SKILL.md` + optional `references/`) with a verified `skills/registry.json` manifest and `evals/scenarios.json` activation/non-activation evaluation suite.
