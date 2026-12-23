@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "toolkitVersion": "0.1.0",
+  "tokenEstimateMethod": "ceil(byteSize / 4)",
+  "skills": [
+    {
+      "id": "context-budget",
+      "name": "context-budget",
+      "title": "Context & Output Discipline",
+      "tier": "core",
+      "description": "Keep agent context lean by checking context budgets, reading targeted line ranges, trimming noisy command logs, isolating failures, and removing duplicate snippets. Use when handling large files, verbose terminal logs, or multi-file tasks; skip for tiny single-file edits.",
+      "entryFile": "skills/context-budget/SKILL.md",
+      "references": [
+        "skills/context-budget/references/budget-patterns.md"
+      ],
+      "wordCount": 478,
+      "byteSize": 3357,
+      "estimatedTokens": 840,
+      "utilities": [
+        "budget",
+        "trim",
+        "failures",
+        "dedup",
+        "map"
+      ],
+      "version": "0.1.0",
+      "license": "MIT"
+    },
+    {
+      "id": "minimal-diff",
+      "name": "minimal-diff",
+      "title": "Minimal Diff & Clean Changes",
+      "tier": "core",
+      "description": "Produce the smallest clean change that solves the task without speculative abstractions, drive-by refactors, or unnecessary dependencies. Use for all code edits, bug fixes, and feature work; skip when the user explicitly requests a broad refactor or formatting sweep.",
+      "entryFile": "skills/minimal-diff/SKILL.md",
+      "references": [
+        "skills/minimal-diff/references/diff-checklist.md"
+      ],
+      "wordCount": 430,
+      "byteSize": 2988,
+      "estimatedTokens": 747,
+      "utilities": [
+        "diff"
+      ],
+      "version": "0.1.0",
+      "license": "MIT"
+    },
+    {
+      "id": "smart-debug",
+      "name": "smart-debug",
+      "title": "Root-Cause Debugging",
+      "tier": "core",
+      "description": "Debug failures systematically by reproducing first, extracting exact error signals, isolating root cause before editing, and verifying with a targeted regression check. Use for bugs, test failures, build errors, or crashes; skip for greenfield features or pure style questions.",
+      "entryFile": "skills/smart-debug/SKILL.md",
+      "references": [
+        "skills/smart-debug/references/debugging-playbook.md"
+      ],
+      "wordCount": 456,
+      "byteSize": 3160,
+      "estimatedTokens": 790,
+      "utilities": [
+        "failures",
+        "trim",
+        "select"
+      ],
+      "version": "0.1.0",
+      "license": "MIT"
+    },
+    {
+      "id": "verify-before-done",
+      "name": "verify-before-done",
+      "title": "Evidence-Based Verification",
+      "tier": "core",
+      "description": "Require fresh observed verification output before claiming a task is fixed or complete, combining targeted checks with regression tests. Use before concluding any code, config, or build change; skip for read-only Q&A, brainstorming, or non-executable text edits.",
+      "entryFile": "skills/verify-before-done/SKILL.md",
+      "references": [
+        "skills/verify-before-done/references/verification-matrix.md"
+      ],
+      "wordCount": 408,
+      "byteSize": 2974,
+      "estimatedTokens": 744,
+      "utilities": [
+        "failures",
+        "diff",
+        "trim"
+      ],
+      "version": "0.1.0",
+      "license": "MIT"
+    },
+    {
+      "id": "repo-nav",
+      "name": "repo-nav",
+      "title": "Large-Repository Navigation",
+      "tier": "core",
+      "description": "Locate relevant modules, symbols, and files in unfamiliar or large repositories before opening source code. Use when orienting in a new codebase or searching across many directories; skip when exact file paths are already known and small.",
+      "entryFile": "skills/repo-nav/SKILL.md",
+      "references": [
+        "skills/repo-nav/references/navigation-heuristics.md"
+      ],
+      "wordCount": 409,
+      "byteSize": 2880,
+      "estimatedTokens": 720,
+      "utilities": [
+        "map",
+        "select",
+        "budget"
+      ],
+      "version": "0.1.0",
+      "license": "MIT"
+    },
+    {
+      "id": "smart-plan",
+      "name": "smart-plan",
+      "title": "Scoped Implementation Planning",
+      "tier": "extended",
+      "description": "Write a short, concrete implementation plan listing target files, non-goals, key risks, and verification commands before making multi-file or ambiguous changes. Use for cross-module features, migrations, or unclear requirements; skip for simple single-file edits.",
+      "entryFile": "skills/smart-plan/SKILL.md",
+      "references": [
+        "skills/smart-plan/references/plan-template.md"
+      ],
+      "wordCount": 409,
+      "byteSize": 2925,
+      "estimatedTokens": 732,
+      "utilities": [
+        "map",
+        "select",
+        "budget"
+      ],
+      "version": "0.1.0",
+      "license": "MIT"
+    },
+    {
+      "id": "project-memory",
+      "name": "project-memory",
+      "title": "Explicit Project Memory & Handoff",
+      "tier": "extended",
+      "description": "Store durable non-obvious repository facts and generate bounded session handoffs only when explicitly requested or pausing multi-step work. Use for recording verified project conventions or resuming interrupted tasks; skip for routine edits and never store secrets.",
+      "entryFile": "skills/project-memory/SKILL.md",
+      "references": [
+        "skills/project-memory/references/memory-hygiene.md"
+      ],
+      "wordCount": 440,
+      "byteSize": 3185,
+      "estimatedTokens": 797,
+      "utilities": [
+        "memory",
+        "handoff"
+      ],
+      "version": "0.1.0",
+      "license": "MIT"
+    },
+    {
+      "id": "lean-review",
+      "name": "lean-review",
+      "title": "Focused Code & Dependency Review",
+      "tier": "extended",
+      "description": "Review code diffs by severity (correctness, security, regression risk, unnecessary bloat) and audit new or updated dependencies for necessity, license, and footprint. Use for PR reviews, pre-merge audits, or package additions; skip for trivial typo fixes.",
+      "entryFile": "skills/lean-review/SKILL.md",
+      "references": [
+        "skills/lean-review/references/review-rubric.md"
+      ],
+      "wordCount": 441,
+      "byteSize": 3320,
+      "estimatedTokens": 830,
+      "utilities": [
+        "diff",
+        "budget",
+        "select"
+      ],
+      "version": "0.1.0",
+      "license": "MIT"
+    }
+  ]
+}
