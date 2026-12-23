@@ -1,0 +1,43 @@
+/**
+ * Re-exports shared utility and benchmark types from `src/types.ts` along with
+ * internal helper types specific to `src/utils/**`.
+ */
+
+export type {
+  BenchmarkOptions,
+  BenchmarkReport,
+  BenchmarkRetentionCheck,
+  BenchmarkScenarioResult,
+  BenchmarkSecurityCheck,
+  BudgetFileItem,
+  BudgetOptions,
+  BudgetResult,
+  DedupOptions,
+  DedupResult,
+  DiffFileSummary,
+  DiffSummaryOptions,
+  DiffSummaryResult,
+  DuplicateGroup,
+  DuplicateOccurrence,
+  ExactTokenizer,
+  FileSelectOptions,
+  FileSelectResult,
+  HandoffOptions,
+  HandoffResult,
+  LabeledTextChunk,
+  LogTrimOptions,
+  LogTrimResult,
+  MemoryAddInput,
+  MemoryEntry,
+  MemoryStore,
+  ReductionStats,
+  RepoMapFileEntry,
+  RepoMapOptions,
+  RepoMapResult,
+  RepoSymbol,
+  SelectedFileEntry,
+  TestFailureEntry,
+  TestFailuresOptions,
+  TestFailuresResult,
+  TextBudgetResult,
+} from "../types.js";
