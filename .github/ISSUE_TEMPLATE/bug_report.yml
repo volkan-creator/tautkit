@@ -1,0 +1,70 @@
+name: Bug Report
+description: Report a defect in TautKit CLI, installer, adapters, skills, or context utilities
+title: "[bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check existing issues before opening a new report.
+        Do NOT paste secrets, API keys, `.env` contents, or private proprietary source code.
+        For security vulnerabilities, see `SECURITY.md` instead of filing a public issue.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - CLI & Installer (init / install / update / uninstall / doctor)
+        - Platform Adapter (AGENTS.md / Claude / Codex / Antigravity / Cursor / Gemini / Copilot / Windsurf)
+        - Context Utilities (map / select / diff / trim / failures / dedup / budget / handoff / memory)
+        - Skills & Evals (skills/* / registry.json)
+        - Benchmarks
+        - Documentation
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Exact commands and minimal directory layout needed to reproduce the issue.
+      placeholder: |
+        1. Create an empty directory
+        2. Run `node bin/tautkit.js init --dry-run`
+        3. Observe error...
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, shell, Node.js version, and TautKit version.
+      placeholder: "Windows 11 (PowerShell 5.1) / Node 20.18.0 / TautKit 0.1.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Command output or `tautkit doctor --json` output (redacted)
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Confirmation
+      options:
+        - label: I have confirmed this report contains no secrets, tokens, or private credentials.
+          required: true

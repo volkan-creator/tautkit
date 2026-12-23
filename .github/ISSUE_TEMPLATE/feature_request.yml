@@ -1,0 +1,51 @@
+name: Feature Request
+description: Propose a new skill, utility improvement, or platform adapter
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        TautKit prioritizes zero runtime dependencies, deterministic offline utilities,
+        strict reversible installations, and minimal skill context overhead.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - New or updated skill
+        - Context utility enhancement
+        - Platform adapter
+        - Installer / CLI workflow
+        - Benchmarks / Evaluation
+        - Documentation
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What real coding-agent workflow problem does this solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed design
+      description: Describe the expected CLI flags, skill behavior, or adapter paths (include official docs links for platform adapters).
+    validations:
+      required: true
+
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Overhead, dependency, and safety impact
+      description: |
+        - Does this stay at zero runtime npm dependencies?
+        - If proposing a skill, why can't it be handled by an existing skill without adding prompt bloat?
+        - Are there any secret-handling or filesystem-safety implications?
+    validations:
+      required: true
