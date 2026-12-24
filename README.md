@@ -1,8 +1,18 @@
 # TautKit
 
-Install focused skills for AI coding agents and reduce the context you send with a task.
-Use `map` to find the relevant files, `failures` to extract failing tests from CI logs,
-and `diff` to summarize large patches. Each tool runs locally with no runtime dependencies.
+**Cut bloated input context and tokens sent to AI coding agents by 80–98%** — locally, offline, with zero runtime dependencies.
+
+TautKit installs 5 lightweight Agent Skills (`261` exact tokens at startup via progressive disclosure) paired with deterministic local CLI utilities that strip lockfiles, build spinners, and passing-test noise *before* it enters your agent's context window.
+
+| Task (`v0.1.0` measured benchmark) | Before (`cl100k_base`) | After (`tautkit`) | Input Cut | Retention |
+| :--- | ---: | ---: | ---: | :---: |
+| Noisy CI build log (`tautkit trim`, ~1,650 lines) | 62,614 tokens | 890 tokens | **-98.2%** | 100% errors |
+| Git diff + 1,250-line lockfile (`tautkit diff`) | 18,164 tokens | 764 tokens | **-94.6%** | 100% changes |
+| Relevant file selection (`tautkit select`, 73-file repo) | 18,726 tokens | 1,151 tokens | **-94.0%** | 100% targets |
+| Repository map (`tautkit map`, 73-file repo) | 18,726 tokens | 2,021 tokens | **-87.6%** | 100% symbols |
+| Multi-suite test failures (`tautkit failures`, 110 pass + 4 fail) | 2,690 tokens | 444 tokens | **-80.8%** | 100% diffs |
+
+*Honest metrics: these measure local input bytes and `cl100k_base` tokens sent to the agent (not 1:1 provider API billing claims). Reproduce anytime with `npm run benchmark`; see [Measured Benchmarks](#measured-benchmarks) below.*
 
 The default install includes five skills. Three more are optional. Review the
 [compatibility matrix](./docs/compatibility.md) for the difference between tested
